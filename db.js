@@ -1,3 +1,4 @@
+const mysql = require('mysql2/promise');
 const sqlite3 = require('sqlite3');
 const sqlite = require('sqlite');
 
@@ -8,6 +9,42 @@ const ROLES = {
 };
 
 async function getDBConnection() {
+    if (process.env.DB_NAME) {
+        const connection = await mysql.createConnection({
+            host: process.env.DB_HOST || '127.0.0.1',
+            user: process.env.DB_USER,
+            password: process.env.DB_PASSWORD,
+            database: process.env.DB_NAME,
+            ...(process.env.INSTANCE_CONNECTION_NAME
+                ? { socketPath: '/cloudsql/' + process.env.INSTANCE_CONNECTION_NAME }
+                : {})
+        });
+
+        return {
+            async all(sql, params = []) {
+                const [rows] = await connection.execute(sql, params);
+                return rows;
+            },
+            async get(sql, params = []) {
+                const [rows] = await connection.execute(sql, params);
+                return rows[0];
+            },
+            async run(sql, params = []) {
+                const [result] = await connection.execute(sql, params);
+                return {
+                    lastID: result.insertId,
+                    changes: result.affectedRows
+                };
+            },
+            async exec(sql) {
+                await connection.query(sql);
+            },
+            async close() {
+                await connection.end();
+            }
+        };
+    }
+
     const db = await sqlite.open({
         filename: './events.db',
         driver: sqlite3.Database
@@ -62,6 +99,17 @@ async function initializeRolesTable(db) {
 
 // Users table (now with name and role)
 async function initializeUsersTable() {
+    if (process.env.DB_NAME) {
+        const db = await getDBConnection();
+        try {
+            await db.get('SELECT COUNT(*) AS total FROM roles');
+            console.log('MySQL database connected');
+        } finally {
+            await db.close();
+        }
+        return;
+    }
+
     const db = await getDBConnection();
 
     try {
