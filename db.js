@@ -115,6 +115,7 @@ async function initializeEventApprovalColumns(db) {
         db, 'events', 'reviewed_by', 'INTEGER REFERENCES users(id)'
     );
     await addColumnIfMissing(db, 'events', 'reviewed_at', 'TEXT');
+    await addColumnIfMissing(db, 'events', 'admin_edited', 'INTEGER NOT NULL DEFAULT 0');
 }
 
 module.exports = {

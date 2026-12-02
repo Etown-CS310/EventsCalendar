@@ -19,6 +19,11 @@ async function updateAuthNavbar() {
         const data = await response.json();
 
         if (data.user) {
+
+            if (data.user.role === "admin") {
+                const adminBtn = document.getElementById("adminNavBtn");
+                if (adminBtn) adminBtn.classList.remove("d-none");
+            }
             authNavBtn.textContent = "Log Out";
             authNavBtn.href = "#";
 

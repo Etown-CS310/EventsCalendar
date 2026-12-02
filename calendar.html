@@ -25,6 +25,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
     <!-- Calendar JS -->
     <script src="processes/calendarJS/calendar.js" defer></script>
+    <script src="processes/navbarAuth.js" defer></script>
 </head>
 
 <body class="calendar-redesign">
@@ -40,9 +41,7 @@
                 <h6 class="mt-4">Categories</h6>
                 <div id="legend"></div>
 
-                <button type="button" class="btn btn-primary w-100 mb-3"
-                    id="createEventBtn"
-                    data-bs-toggle="modal"
+                <button type="button" class="btn btn-primary w-100 mb-3" id="createEventBtn" data-bs-toggle="modal"
                     data-bs-target="#createEventModal">
                     + Create Event
                 </button>
@@ -65,57 +64,51 @@
         </div>
     </footer>
     <!-- Create Event Modal -->
-<div class="modal fade" id="createEventModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Create New Event</h5>
-                <button type="button" class="btn-close"
-                    data-bs-dismiss="modal"></button>
-            </div>
+    <div class="modal fade" id="createEventModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
 
-            <div class="modal-body">
-                <form id="createEventForm">
+                <div class="modal-body">
+                    <form id="createEventForm">
 
-                    <label class="form-label">Event Title</label>
-                    <input type="text" class="form-control mb-3"
-                        id="eventTitle" required>
+                        <label class="form-label">Event Title</label>
+                        <input type="text" class="form-control mb-3" id="eventTitle" required>
 
-                    <label class="form-label">Description</label>
-                    <textarea class="form-control mb-3"
-                        id="eventDescription"></textarea>
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control mb-3" id="eventDescription"></textarea>
 
-                    <label class="form-label">Start Date & Time</label>
-                    <input type="datetime-local" class="form-control mb-3"
-                        id="eventStart" required>
+                        <label class="form-label">Start Date & Time</label>
+                        <input type="datetime-local" class="form-control mb-3" id="eventStart" required>
 
-                    <label class="form-label">End Date & Time</label>
-                    <input type="datetime-local" class="form-control mb-3"
-                        id="eventEnd">
+                        <label class="form-label">End Date & Time</label>
+                        <input type="datetime-local" class="form-control mb-3" id="eventEnd">
 
-                    <label class="form-label">Location</label>
-                    <input type="text" class="form-control mb-3"
-                        id="eventLocation">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control mb-3" id="eventLocation">
 
-                    <label class="form-label">Category</label>
-                    <select class="form-select mb-3" id="eventCategory" required>
-                        <option value="">Select Category</option>
-                        <option>OSA Activities</option>
-                        <option>Weekender</option>
-                        <option>Lectures</option>
-                        <option>Traditions</option>
-                        <option>Athletics</option>
-                    </select>
+                        <label class="form-label">Category</label>
+                        <select class="form-select mb-3" id="eventCategory" required>
+                            <option value="">Select Category</option>
+                            <option>OSA Activities</option>
+                            <option>Weekender</option>
+                            <option>Lectures</option>
+                            <option>Traditions</option>
+                            <option>Athletics</option>
+                        </select>
 
-                    <button type="submit" class="btn btn-primary w-100">
-                        Save Event
-                    </button>
+                        <button type="submit" class="btn btn-primary w-100">
+                            Save Event
+                        </button>
 
-                </form>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
 </body>
 

@@ -38,144 +38,6 @@
             modal.show();
         });
 
-        let tempData = [{
-            title: "Lax Game", start: "2026-10-15", category: "Athletics",
-            extendedProps: {
-                time: "3:00 PM",
-                description: "Home game vs. State",
-                picture: "images/test_pic.jpg"
-            }
-        },
-        {
-            title: "Movie Night", start: "2026-10-20", category: "Weekender",
-            extendedProps: {
-                time: "7:30 PM",
-                description: "Back to the Future on the Dell",
-                //picture: "images/lax.jpg"
-            }
-        },
-        {
-            title: "Cooking Demo", start: "2026-10-18", category: "OSA Activities",
-            extendedProps: {
-                time: "5:00 PM",
-                description: "Vodka Penne Pasta",
-                //picture: "images/lax.jpg"
-            }
-        },
-        {
-            title: "Swim meet", start: "2026-10-26", category: "Athletics",
-            extendedProps: {
-                time: "3:00 PM",
-                description: "Home vs. Dickinson",
-                //picture: "images/lax.jpg"
-            }
-        },
-        {
-            title: "Open Mic Night", start: "2026-10-15", category: "OSA Activities",
-            extendedProps: {
-                time: "8:00 PM",
-                description: "Student performers in the Bowers lounge",
-            }
-        },
-        {
-            title: "Fall Festival", start: "2026-10-17", category: "Traditions",
-            extendedProps: {
-                time: "11:00 AM",
-                description: "Food trucks, games, and live music on the quad",
-            }
-        },
-        {
-            title: "Women's Soccer", start: "2026-10-17", category: "Athletics",
-            extendedProps: {
-                time: "2:00 PM",
-                description: "Home vs. Messiah",
-            }
-        },
-        {
-            title: "Chickies Rock Hike", start: "2026-10-18", category: "Weekender",
-            extendedProps: {
-                time: "9:00 AM",
-                description: "Guided fall foliage hike, shuttle leaves from the Dell",
-            }
-        },
-        {
-            title: "Cybersecurity Careers Talk", start: "2026-10-21", category: "Lectures",
-            extendedProps: {
-                time: "4:00 PM",
-                description: "Guest speaker from the industry, Q&A to follow",
-            }
-        },
-        {
-            title: "Pumpkin Carving", start: "2026-10-23", category: "OSA Activities",
-            extendedProps: {
-                time: "6:00 PM",
-                description: "Supplies provided, prizes for best design",
-            }
-        },
-        {
-            title: "Field Hockey", start: "2026-10-24", category: "Athletics",
-            extendedProps: {
-                time: "12:00 PM",
-                description: "Home vs. Albright",
-            }
-        },
-        {
-            title: "Haunted Hayride", start: "2026-10-24", category: "Weekender",
-            extendedProps: {
-                time: "8:00 PM",
-                description: "Tickets at the student center, limited seating",
-            }
-        },
-        {
-            title: "Climate and Policy Lecture", start: "2026-10-27", category: "Lectures",
-            extendedProps: {
-                time: "7:00 PM",
-                description: "Public lecture in the Gibble Auditorium",
-            }
-        },
-        {
-            title: "Halloween Costume Ball", start: "2026-10-30", category: "Traditions",
-            extendedProps: {
-                time: "9:00 PM",
-                description: "Costume contest at 10:30, DJ all night",
-            }
-        },
-        {
-            title: "Civic Engagement Panel", start: "2026-11-03", category: "Lectures",
-            extendedProps: {
-                time: "6:00 PM",
-                description: "Faculty and student panel on getting involved locally",
-            }
-        },
-        {
-            title: "Trivia Night", start: "2026-11-06", category: "OSA Activities",
-            extendedProps: {
-                time: "7:00 PM",
-                description: "Teams of up to five, prizes for the top three",
-            }
-        },
-        {
-            title: "Apple Picking Trip", start: "2026-11-07", category: "Weekender",
-            extendedProps: {
-                time: "9:00 AM",
-                description: "Van departs from the main lot, cider donuts included",
-            }
-        },
-        {
-            title: "Basketball Season Opener", start: "2026-11-07", category: "Athletics",
-            extendedProps: {
-                time: "1:00 PM",
-                description: "Home opener, free student giveaway at the door",
-            }
-        },
-        {
-            title: "Founders' Day Convocation", start: "2026-11-12", category: "Traditions",
-            extendedProps: {
-                time: "11:00 AM",
-                description: "Annual ceremony in the chapel",
-            }
-        }];
-
         fetch("/api/events")
             .then(response => {
                 if (!response.ok) {
@@ -208,7 +70,7 @@
             .catch(error => {
                 console.error("Error loading events:", error);
             });
-            }
+    }
 
     function renderCalendar(events) {
         let calendar = new FullCalendar.Calendar(calendarElm, {
@@ -356,44 +218,45 @@
         });
     }
     async function saveEvent(e) {
-    e.preventDefault();
+        e.preventDefault();
 
-    const eventData = {
-        title: document.getElementById("eventTitle").value,
-        description: document.getElementById("eventDescription").value,
-        start_time: document.getElementById("eventStart").value,
-        end_time: document.getElementById("eventEnd").value,
-        location: document.getElementById("eventLocation").value,
-        category: document.getElementById("eventCategory").value
-    };
+        const eventData = {
+            title: document.getElementById("eventTitle").value,
+            description: document.getElementById("eventDescription").value,
+            start_time: document.getElementById("eventStart").value,
+            end_time: document.getElementById("eventEnd").value,
+            location: document.getElementById("eventLocation").value,
+            category: document.getElementById("eventCategory").value
+        };
 
-    try {
-        const response = await fetch("/api/events", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(eventData)
-        });
+        try {
+            const response = await fetch("/api/events", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(eventData)
+            });
 
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error || "Failed to save event");
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error || "Failed to save event");
+            }
+
+            const result = await response.json();
+            alert(result.message || "Event submitted!");
+
+            bootstrap.Modal.getInstance(
+                document.getElementById("createEventModal")
+            ).hide();
+
+            document.getElementById("createEventForm").reset();
+
+            window.location.reload();
+
+        } catch (error) {
+            console.error("Error saving event:", error);
+            alert("Error saving event: " + error.message);
         }
-
-        alert("Event created successfully!");
-
-        bootstrap.Modal.getInstance(
-            document.getElementById("createEventModal")
-        ).hide();
-
-        document.getElementById("createEventForm").reset();
-
-        window.location.reload();
-
-    } catch (error) {
-        console.error("Error saving event:", error);
-        alert("Error saving event: " + error.message);
     }
-}
 })();

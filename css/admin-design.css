@@ -1,0 +1,486 @@
+/* =========================================
+   EVENTS AT ETOWN - ADMIN DASHBOARD
+   ========================================= */
+
+/* Color palette */
+.admin-redesign {
+    --navy: #102a43;
+    --blue: #176b9c;
+    --light-blue: #eaf2f8;
+    --background: #f4f6f8;
+    --white: #ffffff;
+    --text: #172b4d;
+
+    background-color: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+/* =========================================
+   HEADER, NAV, QUICK LINKS (same as other pages)
+   ========================================= */
+
+.admin-redesign .site-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 25px 6%;
+    gap: 40px;
+}
+
+.admin-redesign .site-title h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.admin-redesign .site-title p {
+    color: #b8d0e5;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.admin-redesign .search-bar input {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    border-radius: 8px;
+    padding: 14px 20px;
+}
+
+.admin-redesign .search-bar input::placeholder {
+    color: #c4d5e5;
+}
+
+.admin-redesign .search-bar input:focus {
+    outline: 2px solid #70b7e5;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.admin-redesign .main-nav {
+    background: var(--white);
+    padding: 12px 6%;
+    gap: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-redesign .main-nav a {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    transition: background 0.2s ease;
+}
+
+.admin-redesign .main-nav a:hover {
+    background: var(--light-blue);
+}
+
+/* Highlight the Admin link on this page */
+.admin-redesign .main-nav a[href="admin.html"] {
+    background: var(--light-blue);
+    color: var(--blue);
+}
+
+.admin-redesign .main-nav .nav-login-btn {
+    margin-left: auto;
+    background: var(--navy);
+    color: white;
+    padding: 10px 24px;
+}
+
+.admin-redesign .main-nav .nav-login-btn:hover {
+    background: var(--blue);
+    color: white;
+}
+
+.admin-redesign .quick-links {
+    background: white;
+    padding: 16px 6%;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-redesign .quick-links span {
+    color: #64748b;
+    letter-spacing: 1px;
+    font-size: 11px;
+}
+
+.admin-redesign .quick-links a {
+    background: var(--light-blue);
+    color: var(--navy);
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.admin-redesign .quick-links a:hover {
+    background: var(--blue);
+    color: white;
+}
+
+/* =========================================
+   PAGE LAYOUT
+   ========================================= */
+
+.admin-redesign .admin-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 6% 60px;
+}
+
+.admin-redesign .admin-heading {
+    margin-bottom: 24px;
+}
+
+.admin-redesign .admin-heading h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 6px;
+}
+
+.admin-redesign .admin-heading p {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0;
+}
+
+.admin-redesign .pane-summary {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+/* =========================================
+   TABS
+   ========================================= */
+
+.admin-redesign .nav-tabs {
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 24px;
+    gap: 4px;
+}
+
+.admin-redesign .nav-tabs .nav-link {
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 12px 20px;
+    margin-bottom: -2px;
+}
+
+.admin-redesign .nav-tabs .nav-link:hover {
+    color: var(--navy);
+}
+
+.admin-redesign .nav-tabs .nav-link.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+}
+
+.admin-redesign .tab-badge {
+    background: #c62828;
+    color: white;
+    font-size: 11px;
+    margin-left: 6px;
+}
+
+/* =========================================
+   TABLES
+   ========================================= */
+
+.admin-redesign .admin-panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(16, 42, 67, 0.05);
+    overflow: hidden;
+}
+
+.admin-redesign .table {
+    --bs-table-bg: transparent;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.admin-redesign .table thead th {
+    background: var(--light-blue);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.admin-redesign .table tbody td {
+    padding: 14px 16px;
+    border-color: #eef2f6;
+}
+
+.admin-redesign .empty-cell {
+    text-align: center;
+    color: #64748b;
+    padding: 32px 16px;
+}
+
+/* =========================================
+   BADGES AND TAGS
+   ========================================= */
+
+.admin-redesign .role-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.admin-redesign .role-admin {
+    background: var(--navy);
+    color: white;
+}
+
+.admin-redesign .role-user {
+    background: var(--light-blue);
+    color: var(--blue);
+}
+
+.admin-redesign .category-pill {
+    display: inline-block;
+    background: var(--light-blue);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.admin-redesign .edited-tag {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+/* =========================================
+   PENDING REQUEST CARDS
+   ========================================= */
+
+.admin-redesign .request-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(16, 42, 67, 0.05);
+}
+
+.admin-redesign .request-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.admin-redesign .request-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+}
+
+.admin-redesign .request-meta {
+    font-size: 14px;
+    color: #475569;
+    margin: 2px 0;
+}
+
+.admin-redesign .request-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 12px 0 0;
+}
+
+.admin-redesign .request-submitter {
+    font-size: 13px;
+    color: #64748b;
+    margin: 12px 0 0;
+}
+
+.admin-redesign .request-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* =========================================
+   EVENTS TOOLBAR
+   ========================================= */
+
+.admin-redesign .events-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.admin-redesign .events-toolbar .form-control {
+    max-width: 340px;
+    border-color: #dce4ed;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+/* =========================================
+   BUTTONS AND MODAL
+   ========================================= */
+
+.admin-redesign .btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    font-weight: 600;
+}
+
+.admin-redesign .btn-primary:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.admin-redesign .btn-outline-primary {
+    color: var(--blue);
+    border-color: var(--blue);
+    font-weight: 600;
+}
+
+.admin-redesign .btn-outline-primary:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+.admin-redesign .btn-sm {
+    border-radius: 6px;
+    padding: 6px 14px;
+}
+
+#editEventModal .modal-content {
+    border: none;
+    border-radius: 12px;
+}
+
+#editEventModal .modal-header {
+    background: #102a43;
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+#editEventModal .btn-close {
+    filter: invert(1);
+}
+
+#editEventModal .modal-body {
+    padding: 24px;
+}
+
+#editEventModal .form-label {
+    color: #102a43;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#editEventModal .form-control,
+#editEventModal .form-select {
+    border-color: #dce4ed;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+#editEventModal .btn-primary {
+    background: #176b9c;
+    border-color: #176b9c;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 600;
+}
+
+#editEventModal .btn-primary:hover {
+    background: #102a43;
+    border-color: #102a43;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .admin-redesign .site-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .admin-redesign .main-nav {
+        padding: 12px 20px;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .admin-redesign .main-nav .nav-login-btn {
+        margin-left: 0;
+    }
+
+    .admin-redesign .quick-links {
+        padding: 15px 20px;
+    }
+
+    .admin-redesign .admin-page {
+        padding: 25px 15px 40px;
+    }
+
+    .admin-redesign .admin-heading h2 {
+        font-size: 24px;
+    }
+
+    .admin-redesign .nav-tabs .nav-link {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .admin-redesign .events-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-redesign .events-toolbar .form-control {
+        max-width: none;
+    }
+
+    .admin-redesign .request-top {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
