@@ -7,3 +7,7 @@ automatic_scaling:
 
 env_variables:
   NODE_ENV: "production"
+  DB_USER: "sdomboski"
+  DB_PASSWORD: "admin"
+  DB_NAME: "events"
+  INSTANCE_UNIX_SOCKET: "/cloudsql/etowneventscalendar-516504:us-east1:events-db-instance"
