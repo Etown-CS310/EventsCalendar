@@ -118,7 +118,19 @@ async function syncAcademic() {
             );
 
             await db.run(
-                `INSERT INTO events (
+                process.env.DB_NAME
+                ? `INSERT INTO events (
+                    title, description, start_time, end_time,
+                    location, category, source,
+                    source_event_id, last_synced
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                    title = IF(events.admin_edited = 0, VALUES(title), events.title),
+                    start_time = IF(events.admin_edited = 0, VALUES(start_time), events.start_time),
+                    end_time = IF(events.admin_edited = 0, VALUES(end_time), events.end_time),
+                    last_synced = IF(events.admin_edited = 0, VALUES(last_synced), events.last_synced)`
+                : `INSERT INTO events (
                     title, description, start_time, end_time,
                     location, category, source,
                     source_event_id, last_synced
