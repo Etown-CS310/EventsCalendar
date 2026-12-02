@@ -90,6 +90,7 @@ async function initializeUsersTable() {
         );
 
         await initializeEventApprovalColumns(db);
+        await initializeEventImportColumns(db);
     } finally {
         await db.close();
     }
@@ -117,7 +118,21 @@ async function initializeEventApprovalColumns(db) {
     await addColumnIfMissing(db, 'events', 'reviewed_at', 'TEXT');
     await addColumnIfMissing(db, 'events', 'admin_edited', 'INTEGER NOT NULL DEFAULT 0');
 }
+async function initializeEventImportColumns(db) {
+    if (!(await tableExists(db, 'events'))) {
+        console.warn('events table not found yet; skipping import columns');
+        return;
+    }
 
+    await addColumnIfMissing(db, 'events', 'source', 'TEXT');
+    await addColumnIfMissing(db, 'events', 'source_event_id', 'TEXT');
+    await addColumnIfMissing(db, 'events', 'last_synced', 'TEXT');
+
+    await db.exec(`
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_events_source
+        ON events(source, source_event_id)
+    `);
+}
 module.exports = {
     ROLES,
     getDBConnection,
