@@ -156,5 +156,9 @@ async function syncAcademic() {
 
 }
 
-syncAcademic().catch(console.error);
+module.exports = { syncAcademic };
+
+if (require.main === module) {
+    syncAcademic().catch(console.error);
+}
 

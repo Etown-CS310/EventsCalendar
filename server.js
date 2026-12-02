@@ -1,5 +1,5 @@
 
-const { syncEvents } = require("./syncEvents");
+const { syncAll } = require("./syncAll");
 const express = require("express");
 const { getDBConnection, initializeUsersTable } = require("./db");
 const session = require("express-session");
@@ -8,7 +8,7 @@ const path = require("path");
 const authRoutes = require("./processes/api/auth");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Parse JSON requests
 app.use(express.json());
@@ -183,22 +183,22 @@ initializeUsersTable()
         app.listen(PORT, () => {
             console.log(`Server running at http://localhost:${PORT}`);
         });
+
+        // Initial calendar synchronization
+        syncAll().catch(error => {
+            console.error("Initial event sync failed:", error);
+        });
+
+        // Sync every hour
+        setInterval(() => {
+            console.log("Checking for updated events...");
+
+            syncAll().catch(error => {
+                console.error("Scheduled event sync failed:", error);
+            });
+        }, 60 * 60 * 1000);
     })
     .catch(error => {
         console.error("Failed to initialize users table:", error);
         process.exit(1);
     });
-
-// Initial event sync
-syncEvents().catch(error => {
-    console.error("Initial event sync failed:", error);
-});
-
-// Sync every hour
-setInterval(() => {
-    console.log("Checking for updated Etown events...");
-
-    syncEvents().catch(error => {
-        console.error("Scheduled event sync failed:", error);
-    });
-}, 60 * 60 * 1000);
