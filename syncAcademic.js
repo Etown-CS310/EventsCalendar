@@ -95,7 +95,7 @@ async function syncAcademic() {
 
     console.log('\nFirst 5 formatted events:');
     console.log(formattedEvents.slice(0, 5));
-    
+
     const db = await getDBConnection();
 
     try {
@@ -129,7 +129,8 @@ async function syncAcademic() {
                     title = excluded.title,
                     start_time = excluded.start_time,
                     end_time = excluded.end_time,
-                    last_synced = excluded.last_synced`,
+                    last_synced = excluded.last_synced
+                    WHERE events.admin_edited = 0`,
                 [
                     event.title,
                     '',

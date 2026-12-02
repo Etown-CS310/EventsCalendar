@@ -6,6 +6,8 @@ const session = require("express-session");
 const crypto = require("crypto");
 const path = require("path");
 const authRoutes = require("./processes/api/auth");
+const adminRoutes = require("./processes/api/admin");
+const { requireLogin, requireAdminPage } = require("./processes/api/middleware");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +30,7 @@ app.use(session({
 
 // Authentication API routes
 app.use("/api", authRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Serve frontend files
 app.use("/css", express.static(path.join(__dirname, "css")));
@@ -46,6 +49,10 @@ app.get("/processes/eventsSearch.js", (req, res) => {
     res.sendFile(path.join(__dirname, "processes", "eventsSearch.js"));
 });
 
+app.get("/processes/navbarAuth.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "processes", "navbarAuth.js"));
+});
+
 app.get("/processes/homepage.js", (req, res) => {
     res.sendFile(path.join(__dirname, "processes", "homepage.js"));
 });
@@ -54,7 +61,10 @@ app.get("/processes/homepage.js", (req, res) => {
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
-
+// Admin dashboard: admins only
+app.get("/admin.html", requireAdminPage, (req, res) => {
+    res.sendFile(path.join(__dirname, "admin.html"));
+});
 // Serve HTML pages
 app.get("/:page", (req, res, next) => {
     const allowedPages = [
@@ -83,7 +93,7 @@ app.get("/api/events", async (req, res) => {
         db = await getDBConnection();
 
         const events = await db.all(
-            "SELECT * FROM events ORDER BY start_time"
+            "SELECT * FROM events WHERE status = 'approved' ORDER BY start_time"
         );
 
         res.status(200).json(events);
@@ -99,7 +109,7 @@ app.get("/api/events", async (req, res) => {
 });
 
 // POST create an event
-app.post("/api/events", async (req, res) => {
+app.post("/api/events", requireLogin, async (req, res) => {
     let db;
 
     try {
@@ -145,19 +155,34 @@ app.post("/api/events", async (req, res) => {
 
         db = await getDBConnection();
 
+        // Admin submissions are approved right away; everyone else's wait for review
+        const isAdmin = req.session.user.role === "admin";
+        const status = isAdmin ? "approved" : "pending";
+
         const result = await db.run(
             `INSERT INTO events
-            (title, description, start_time, end_time, location, category)
-            VALUES (?, ?, ?, ?, ?, ?)`,
+            (title, description, start_time, end_time, location, category,
+            status, created_by)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 title.trim(),
                 description || "",
                 start.toISOString(),
                 end ? end.toISOString() : null,
                 location || "",
-                category.trim()
+                category.trim(),
+                status,
+                req.session.user.id
             ]
         );
+
+        return res.status(201).json({
+            message: isAdmin
+                ? "Event created successfully"
+                : "Event submitted! It will appear once an admin approves it.",
+            id: result.lastID,
+            status
+        });
 
         return res.status(201).json({
             message: "Event created successfully",

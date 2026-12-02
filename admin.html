@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Events at Etown</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-design.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="processes/navbarAuth.js" defer></script>
+    <script src="processes/calendarJS/adminDashboard.js" defer></script>
+</head>
+
+<body class="admin-redesign">
+    <header>
+        <div id="navbar"></div>
+    </header>
+
+    <!-- Hidden until the page confirms the visitor is an admin -->
+    <main class="admin-page d-none" id="adminMain">
+
+        <div class="admin-heading">
+            <h2>Admin Dashboard</h2>
+            <p>Manage users, review event requests, and edit upcoming events.</p>
+        </div>
+
+        <div id="adminAlert" class="alert d-none" role="alert" aria-live="polite"></div>
+
+        <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#usersPane"
+                    type="button" role="tab" aria-controls="usersPane" aria-selected="true">
+                    Users
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pendingPane"
+                    type="button" role="tab" aria-controls="pendingPane" aria-selected="false">
+                    Pending Requests
+                    <span class="badge rounded-pill tab-badge d-none" id="pendingBadge">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#eventsPane" type="button"
+                    role="tab" aria-controls="eventsPane" aria-selected="false">
+                    Upcoming Events
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- USERS -->
+            <section class="tab-pane fade show active" id="usersPane" role="tabpanel" aria-labelledby="users-tab"
+                tabindex="0">
+                <p class="pane-summary" id="usersSummary">Loading users...</p>
+                <div class="admin-panel">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Joined</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PENDING REQUESTS -->
+            <section class="tab-pane fade" id="pendingPane" role="tabpanel" aria-labelledby="pending-tab" tabindex="0">
+                <p class="pane-summary" id="pendingSummary">Loading requests...</p>
+                <div id="pendingList"></div>
+            </section>
+
+            <!-- UPCOMING EVENTS -->
+            <section class="tab-pane fade" id="eventsPane" role="tabpanel" aria-labelledby="events-tab" tabindex="0">
+                <div class="events-toolbar">
+                    <p class="pane-summary mb-0" id="eventsSummary">Loading events...</p>
+                    <input type="search" class="form-control" id="eventFilter"
+                        placeholder="Filter by title, location, or category" aria-label="Filter events">
+                </div>
+                <div class="admin-panel">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>When</th>
+                                    <th>Location</th>
+                                    <th>Category</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Edit Event Modal -->
+    <div class="modal fade" id="editEventModal" tabindex="-1" aria-labelledby="editEventTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editEventTitle">Edit Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p class="small text-muted" id="editNote"></p>
+
+                    <form id="editEventForm" novalidate>
+                        <input type="hidden" id="editId">
+
+                        <label class="form-label" for="editTitle">Event Title</label>
+                        <input type="text" class="form-control mb-3" id="editTitle" required>
+
+                        <label class="form-label" for="editDescription">Description</label>
+                        <textarea class="form-control mb-3" id="editDescription" rows="3"></textarea>
+
+                        <label class="form-label" for="editStart">Start Date &amp; Time</label>
+                        <input type="datetime-local" class="form-control mb-3" id="editStart" required>
+
+                        <label class="form-label" for="editEnd">End Date &amp; Time</label>
+                        <input type="datetime-local" class="form-control mb-3" id="editEnd">
+
+                        <label class="form-label" for="editLocation">Location</label>
+                        <input type="text" class="form-control mb-3" id="editLocation">
+
+                        <label class="form-label" for="editCategory">Category</label>
+                        <select class="form-select mb-3" id="editCategory" required>
+                            <option>OSA Activities</option>
+                            <option>Weekender</option>
+                            <option>Lectures</option>
+                            <option>Traditions</option>
+                            <option>Athletics</option>
+                            <option>Arts &amp; Culture</option>
+                            <option>Academic</option>
+                        </select>
+
+                        <div id="editError" class="alert alert-danger d-none" role="alert"></div>
+
+                        <button type="submit" class="btn btn-primary w-100" id="editSaveBtn">
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -10,7 +10,8 @@ router.post("/register", async (req, res) => {
     let db;
 
     try {
-        const { email, password } = req.body || {};
+        const { name, email, password } = req.body || {};
+        const cleanName = typeof name === "string" ? name.trim().slice(0, 100) : "";
 
         // Validate email and password
         if (
@@ -63,8 +64,8 @@ router.post("/register", async (req, res) => {
 
         // Insert the new user into the database
         const result = await db.run(
-            "INSERT INTO users (email, password_hash) VALUES (?, ?)",
-            [normalizedEmail, passwordHash]
+            "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+            [cleanName, normalizedEmail, passwordHash]
         );
 
         return res.status(201).json({
@@ -119,7 +120,10 @@ router.post("/login", async (req, res) => {
 
         // Find the user in the database
         const user = await db.get(
-            "SELECT * FROM users WHERE email = ?",
+            `SELECT users.*, roles.role_name
+            FROM users
+            JOIN roles ON users.role_id = roles.role_id
+            WHERE users.email = ?`,
             [normalizedEmail]
         );
 
@@ -151,7 +155,9 @@ router.post("/login", async (req, res) => {
 
             req.session.user = {
                 id: user.id,
-                email: user.email
+                email: user.email,
+                name: user.name,
+                role: user.role_name
             };
 
             req.session.save(error => {
