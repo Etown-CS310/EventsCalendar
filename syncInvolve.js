@@ -100,7 +100,8 @@ async function syncInvolve() {
                     end_time = excluded.end_time,
                     location = excluded.location,
                     category = excluded.category,
-                    last_synced = excluded.last_synced`,
+                    last_synced = excluded.last_synced
+                    WHERE events.admin_edited = 0`,
                 [
                     title,
                     description,

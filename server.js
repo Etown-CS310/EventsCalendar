@@ -184,11 +184,6 @@ app.post("/api/events", requireLogin, async (req, res) => {
             status
         });
 
-        return res.status(201).json({
-            message: "Event created successfully",
-            id: result.lastID
-        });
-
     } catch (error) {
         console.error("Error creating event:", error);
 
